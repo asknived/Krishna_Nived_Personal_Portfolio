@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Nived | Student Developer Portfolio & DeviceFocus Creator</title>
+    <meta name="description" content="Krishna Nived is a student developer and technology blogger behind DeviceFocus. Explore web development projects, AI tools, and technology insights.">
+    <meta name="keywords" content="Krishna Nived, student developer portfolio, web developer student, DeviceFocus tech blog, technology blogger, AI tools developer, web development projects, student tech entrepreneur">
+    <meta name="author" content="Krishna Nived">
+    <link rel="canonical" href="https://devicefocus.com/portfolio/">
+    
+    <!-- Open Graph (OG) Tags -->
+    <meta property="og:title" content="Krishna Nived | Student Developer Portfolio & DeviceFocus Creator">
+    <meta property="og:description" content="Krishna Nived is a student developer and technology blogger behind DeviceFocus. Explore web development projects, AI tools, and technology insights.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://devicefocus.com/portfolio/">
+    <meta property="og:site_name" content="Krishna Nived Portfolio">
+    <meta property="og:image" content="https://devicefocus.com/portfolio/assets/images/portfolio_preview.png"> <!-- Placeholder image URL -->
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@KRISHNANIVEDAS">
+    <meta name="twitter:creator" content="@KRISHNANIVEDAS">
+    <meta name="twitter:title" content="Krishna Nived | Student Developer Portfolio">
+    <meta name="twitter:description" content="Student developer and technology blogger behind DeviceFocus. Designing the future with code.">
+    <meta name="twitter:image" content="https://devicefocus.com/portfolio/assets/images/portfolio_preview.png">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Krishna Nived",
+      "jobTitle": "Student Developer and Tech Blogger",
+      "url": "https://devicefocus.com/portfolio/",
+      "image": "https://devicefocus.com/portfolio/assets/images/workspace.png",
+      "sameAs": [
+        "https://github.com/asknived",
+        "https://x.com/KRISHNANIVEDAS",
+        "https://devicefocus.com"
+      ],
+      "knowsAbout": ["Web Development", "Artificial Intelligence", "Technology Blogging", "SEO", "HTML", "CSS"]
+    }
+    </script>
+    
+    <!-- Fonts: Space Grotesk and Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            DEFAULT: '#050505',
+                            lighter: '#0b0b0b',
+                            card: '#111111',
+                            border: '#2a2a2a'
+                        },
+                        neon: {
+                            yellow: '#d6ff00',
+                            blue: '#4da3ff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-white font-sans antialiased overflow-x-hidden selection:bg-neon-yellow selection:text-dark">
+
+    <!-- Particle Background -->
+    <canvas id="particles" class="fixed inset-0 pointer-events-none z-0 opacity-50"></canvas>
+    
+    <!-- Ambient Glows -->
+    <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-neon-blue/10 rounded-full blur-[150px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-neon-yellow/5 rounded-full blur-[150px] pointer-events-none z-0"></div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 backdrop-blur-md bg-dark/70 border-b border-white/5 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="font-display font-bold text-2xl tracking-tighter text-white">
+                Nived<span class="text-neon-yellow">.</span>
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#hero" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Home</a>
+                <a href="#projects" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Projects</a>
+                <a href="#skills" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Skills</a>
+                <a href="#devicefocus" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">DeviceFocus</a>
+                <a href="#contact" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Contact</a>
+            </div>
+
+            <a href="#projects" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 text-sm font-bold bg-white text-dark rounded-full hover:bg-neon-yellow transition-all hover:shadow-[0_0_20px_rgba(214,255,0,0.3)] transform hover:-translate-y-0.5 z-10 focus-visible:ring-2 focus-visible:ring-neon-yellow outline-none">
+                View Projects
+            </a>
+
+            <!-- Mobile menu button (min touch target 44px) -->
+            <button id="mobile-menu-btn" aria-label="Open mobile menu" class="md:hidden text-white focus:outline-none z-20 relative min-w-[44px] min-h-[44px] flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path class="menu-open-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    <path class="menu-close-icon hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Container -->
+        <div id="mobile-menu" class="fixed inset-0 bg-dark/95 backdrop-blur-xl -webkit-backdrop-blur-xl z-10 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+            <div class="flex flex-col space-y-4 text-center text-2xl font-display font-medium w-full max-w-xs">
+                <a href="#hero" class="mobile-link text-white hover:text-neon-yellow w-full py-4 transition-colors">Home</a>
+                <a href="#projects" class="mobile-link text-white hover:text-neon-yellow w-full py-4 transition-colors">Projects</a>
+                <a href="#skills" class="mobile-link text-white hover:text-neon-yellow w-full py-4 transition-colors">Skills</a>
+                <a href="#devicefocus" class="mobile-link text-white hover:text-neon-yellow w-full py-4 transition-colors">DeviceFocus</a>
+                <a href="#contact" class="mobile-link text-white hover:text-neon-yellow w-full py-4 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10 w-full">
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative min-h-[100svh] flex flex-col justify-center pt-24 pb-20 items-center text-center overflow-hidden">
+            
+            <!-- Live Background Elements -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-blue/20 rounded-full mix-blend-screen opacity-50 filter blur-[100px] animate-blob z-0 pointer-events-none"></div>
+            <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-neon-yellow/10 rounded-full mix-blend-screen opacity-50 filter blur-[100px] animate-blob animation-delay-2000 z-0 pointer-events-none"></div>
+            <div class="absolute bottom-1/4 left-1/2 w-96 h-96 bg-purple-500/20 rounded-full mix-blend-screen opacity-50 filter blur-[100px] animate-blob animation-delay-4000 z-0 pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 z-10 reveal">
+                <!-- Scale text down for 320px to avoid breaking layout -->
+                <h1 class="font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[1.1] md:leading-[1.05] mb-6 md:mb-8">
+                    Building the Future<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-gray-600">with Code.</span>
+                </h1>
+                
+                <p class="text-gray-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-4 md:mb-6 leading-relaxed font-light">
+                    Hi, I'm Krishna Nived — a student developer passionate about web development, technology, and digital products.
+                </p>
+                <p class="text-gray-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 md:mb-12 leading-relaxed font-light">
+                    I build websites, explore AI tools, and share tech knowledge through my blog DeviceFocus.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 px-4 sm:px-0">
+                    <a href="#projects" aria-label="View Krishna Nived's Projects" class="w-full sm:w-auto min-h-[56px] px-8 py-4 bg-neon-yellow text-dark font-bold rounded-full hover:shadow-[0_0_30px_rgba(214,255,0,0.4)] transition-all transform hover:-translate-y-1 text-lg flex items-center justify-center focus-visible:ring-2 focus-visible:ring-white outline-none">
+                        View My Work
+                    </a>
+                    <a href="https://devicefocus.com" aria-label="Visit DeviceFocus tech blog (opens in new tab)" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[56px] px-8 py-4 bg-transparent border border-gray-600 text-white font-bold rounded-full hover:border-white hover:bg-white/5 transition-all text-lg flex items-center justify-center gap-2 group focus-visible:ring-2 focus-visible:ring-white outline-none">
+                        Visit DeviceFocus <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50 reveal delay-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </div>
+        </section>
+
+        <!-- ABOUT ME -->
+        <section id="about" class="py-24 relative border-t border-white/5 bg-dark-lighter">
+            <div class="max-w-6xl mx-auto px-6 reveal">
+                <div class="mb-12">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight">About Me</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="relative rounded-3xl overflow-hidden group aspect-[4/5] lg:aspect-square shadow-2xl glow-card">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent z-10 opacity-50"></div>
+                        <img src="assets/images/workspace.png" alt="Krishna Nived - Futuristic Student Developer Workspace" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                
+                    <div class="bg-dark-card border border-dark-border rounded-3xl p-8 md:p-10 shadow-2xl relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-neon-blue/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        
+                        <div class="relative z-10 space-y-5 text-base md:text-lg text-gray-300 font-light leading-relaxed">
+                            <p>
+                                <strong class="text-white font-medium">Hi, I’m Krishna Nived,</strong> an SSLC student and passionate technology enthusiast who enjoys building things on the internet. From a young age, I have been curious about how websites, software, and digital systems work, which led me to start learning web development, technology blogging, and AI tools.
+                            </p>
+                            <p>
+                                I am the creator of <strong>DeviceFocus</strong>, a technology blog where I write about the latest smartphones, gadgets, artificial intelligence tools, and tech industry developments. Through this platform, I focus on explaining technology in a way that is simple, useful, and engaging for readers.
+                            </p>
+                            <p>
+                                My primary interest is in web development and digital product creation. I enjoy designing and building websites, experimenting with new technologies, and creating systems that solve real problems.
+                            </p>
+                            <p>
+                                For me, learning technology is not just about theory — it is about building real projects. My long-term goal is to become a technology entrepreneur and product builder. Beyond technical work, I believe curiosity, discipline, and continuous learning are the keys to building meaningful technology.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-6 reveal">
+                <div class="mb-16">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight">My Skills</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Web Dev -->
+                    <div class="glow-card glass-panel rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 reveal delay-100">
+                        <div class="w-12 h-12 rounded-xl bg-neon-yellow/10 border border-neon-yellow/20 flex items-center justify-center mb-6 text-neon-yellow">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold mb-4 text-white">Web Development</h3>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-neon-yellow"></span> HTML</li>
+                            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-neon-yellow"></span> CSS</li>
+                            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-neon-yellow"></span> Responsive Design</li>
+                        </ul>
+                    </div>
+
+                    <!-- Technology -->
+                    <div class="glow-card glass-panel rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 reveal delay-200">
+                        <div class="w-12 h-12 rounded-xl bg-neon-blue/10 border border-neon-blue/20 flex items-center justify-center mb-6 text-neon-blue">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold mb-4 text-white">Technology</h3>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-neon-blue"></span> SEO</li>
+                            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-neon-blue"></span> AI Tools</li>
+                            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-neon-blue"></span> Automation</li>
+                        </ul>
+                    </div>
+
+                    <!-- Tools -->
+                    <div class="glow-card glass-panel rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 reveal delay-300">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-6 text-purple-400">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold mb-4 text-white">Tools</h3>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> GitHub</li>
+                            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> WordPress</li>
+                            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> AI Platforms</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECT SHOWCASE -->
+        <section id="projects" class="py-24 relative border-t border-white/5 bg-dark-lighter">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="mb-16 reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight">Projects I've Built</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Project 1 -->
+                    <div class="project-card group reveal delay-100">
+                        <div class="aspect-[16/10] bg-dark-card border border-dark-border rounded-t-2xl relative overflow-hidden">
+                            <img src="assets/images/portfolio.png" alt="Modern Personal Portfolio Website Design by Krishna Nived" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-card to-transparent pointer-events-none"></div>
+                        </div>
+                        <div class="glass-panel border-t-0 p-8 rounded-b-2xl">
+                            <h3 class="font-display text-2xl font-bold text-white mb-3">Personal Portfolio Website</h3>
+                            <p class="text-gray-400 mb-6 font-light">Modern responsive portfolio design with cinematic lighting, glassmorphism, and smooth animations.</p>
+                            <a href="#" class="inline-flex items-center text-neon-yellow font-bold group-hover:text-white transition-colors">
+                                View Project <span class="ml-2 transform group-hover:translate-x-1 transition-transform">→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card group reveal delay-200">
+                        <div class="aspect-[16/10] bg-dark-card border border-dark-border rounded-t-2xl relative overflow-hidden">
+                            <img src="assets/images/landing.png" alt="High-conversion Business Landing Page Design by Krishna Nived" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-card to-transparent pointer-events-none"></div>
+                        </div>
+                        <div class="glass-panel border-t-0 p-8 rounded-b-2xl">
+                            <h3 class="font-display text-2xl font-bold text-white mb-3">Business Landing Page</h3>
+                            <p class="text-gray-400 mb-6 font-light">High-conversion landing page template designed for modern startups and businesses.</p>
+                            <a href="#" class="inline-flex items-center text-neon-yellow font-bold group-hover:text-white transition-colors">
+                                View Project <span class="ml-2 transform group-hover:translate-x-1 transition-transform">→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card group reveal delay-100">
+                        <div class="aspect-[16/10] bg-dark-card border border-dark-border rounded-t-2xl relative overflow-hidden">
+                            <img src="assets/images/chatbot.png" alt="Custom AI Chatbot Experiment UI Design by Krishna Nived" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-card to-transparent pointer-events-none"></div>
+                        </div>
+                        <div class="glass-panel border-t-0 p-8 rounded-b-2xl">
+                            <h3 class="font-display text-2xl font-bold text-white mb-3">AI Chatbot Experiment</h3>
+                            <p class="text-gray-400 mb-6 font-light">An automated AI chatbot system trained on custom website content for intelligent interactions.</p>
+                            <a href="#" class="inline-flex items-center text-neon-yellow font-bold group-hover:text-white transition-colors">
+                                View Project <span class="ml-2 transform group-hover:translate-x-1 transition-transform">→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card group reveal delay-200">
+                        <div class="aspect-[16/10] bg-dark-card border border-dark-border rounded-t-2xl relative overflow-hidden">
+                            <img src="assets/images/student_tool.png" alt="Student Productivity Dashboard Web App Design by Krishna Nived" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-card to-transparent pointer-events-none"></div>
+                        </div>
+                        <div class="glass-panel border-t-0 p-8 rounded-b-2xl">
+                            <h3 class="font-display text-2xl font-bold text-white mb-3">Student Productivity Tool</h3>
+                            <p class="text-gray-400 mb-6 font-light">A digital tool designed specifically to help students manage their study time and tasks effectively.</p>
+                            <a href="#" class="inline-flex items-center text-neon-yellow font-bold group-hover:text-white transition-colors">
+                                View Project <span class="ml-2 transform group-hover:translate-x-1 transition-transform">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEVICEFOCUS BLOG -->
+        <section id="devicefocus" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-6 reveal">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div>
+                        <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4">DeviceFocus Tech Blog</h2>
+                        <p class="text-gray-400 text-lg max-w-2xl font-light">
+                            DeviceFocus is my technology blog where I share insights about new gadgets, AI tools, and the latest tech innovations.
+                        </p>
+                    </div>
+                    <a href="https://devicefocus.com" target="_blank" class="px-6 py-3 border border-gray-600 rounded-full hover:bg-white hover:text-dark transition-all font-bold whitespace-nowrap">
+                        Visit DeviceFocus
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-panel p-8 rounded-2xl hover:border-white/30 transition-colors reveal delay-100 group">
+                        <div class="text-xs font-bold tracking-widest text-neon-blue uppercase mb-4">Gadgets</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-6 group-hover:text-neon-blue transition-colors">Latest Smartphone Reviews</h3>
+                        <a href="https://devicefocus.com" target="_blank" class="text-sm font-medium text-gray-400 group-hover:text-white transition-colors">Read Article →</a>
+                    </div>
+                    
+                    <div class="glass-panel p-8 rounded-2xl hover:border-white/30 transition-colors reveal delay-200 group">
+                        <div class="text-xs font-bold tracking-widest text-purple-400 uppercase mb-4">Artificial Intelligence</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-6 group-hover:text-purple-400 transition-colors">AI Tools & Productivity</h3>
+                        <a href="https://devicefocus.com" target="_blank" class="text-sm font-medium text-gray-400 group-hover:text-white transition-colors">Read Article →</a>
+                    </div>
+                    
+                    <div class="glass-panel p-8 rounded-2xl hover:border-white/30 transition-colors reveal delay-300 group">
+                        <div class="text-xs font-bold tracking-widest text-neon-yellow uppercase mb-4">Industry Insights</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-6 group-hover:text-neon-yellow transition-colors">Tech Industry News</h3>
+                        <a href="https://devicefocus.com" target="_blank" class="text-sm font-medium text-gray-400 group-hover:text-white transition-colors">Read Article →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEARNING JOURNEY -->
+        <section class="py-24 relative border-t border-white/5 bg-dark-lighter">
+            <div class="max-w-5xl mx-auto px-6 reveal">
+                <div class="text-center mb-16">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight">My Learning Journey</h2>
+                </div>
+
+                <!-- Visual Diagram -->
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-20 relative">
+                    <!-- Connecting line -->
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-dark-border via-gray-600 to-dark-border -translate-y-1/2 z-0"></div>
+                    
+                    <div class="z-10 bg-dark border border-dark-border px-8 py-6 rounded-2xl shadow-xl text-center w-full md:w-auto glow-card">
+                        <h4 class="font-display font-bold text-neon-blue text-lg">Learn Technology</h4>
+                    </div>
+                    <div class="z-10 bg-dark border border-dark-border px-8 py-6 rounded-2xl shadow-xl text-center w-full md:w-auto glow-card">
+                        <h4 class="font-display font-bold text-neon-yellow text-lg">Build Projects</h4>
+                    </div>
+                    <div class="z-10 bg-dark border border-dark-border px-8 py-6 rounded-2xl shadow-xl text-center w-full md:w-auto glow-card">
+                        <h4 class="font-display font-bold text-purple-400 text-lg">Share Knowledge</h4>
+                    </div>
+                    <div class="z-10 bg-dark border border-dark-border px-8 py-6 rounded-2xl shadow-xl text-center w-full md:w-auto glow-card">
+                        <h4 class="font-display font-bold text-green-400 text-lg">Create Impact</h4>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="p-8">
+                        <div class="text-5xl font-display font-bold text-white mb-2">50+</div>
+                        <div class="text-gray-400 text-sm tracking-wide uppercase">Tech Articles Published</div>
+                    </div>
+                    <div class="p-8 border-y md:border-y-0 md:border-x border-white/10">
+                        <div class="text-5xl font-display font-bold text-white mb-2">10+</div>
+                        <div class="text-gray-400 text-sm tracking-wide uppercase">Web Projects Built</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-5xl font-display font-bold text-white mb-2">15+</div>
+                        <div class="text-gray-400 text-sm tracking-wide uppercase">Technologies Learned</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIAL / QUOTE -->
+        <section class="py-32 relative flex items-center justify-center">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wMykiLz48L3N2Zz4=')] opacity-30"></div>
+            
+            <div class="max-w-4xl mx-auto px-6 relative z-10 text-center reveal">
+                <h2 class="font-display text-sm font-bold tracking-widest text-gray-500 uppercase mb-8">Why I Build</h2>
+                <p class="font-display text-3xl md:text-5xl text-white font-medium leading-tight italic">
+                    "Technology is not just something I learn &mdash;<br>
+                    <span class="text-neon-yellow">it's something I build with.</span>"
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="py-24 relative border-t border-white/5 bg-dark-lighter">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 reveal">
+                <div class="text-center mb-16">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight">Let's Connect</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    <a href="https://github.com/asknived" aria-label="Visit Krishna Nived on GitHub" target="_blank" rel="noopener noreferrer" class="glass-panel p-6 sm:p-8 rounded-2xl flex items-center justify-between group hover:border-white/40 transition-colors focus-visible:ring-2 focus-visible:ring-neon-yellow outline-none min-h-[80px]">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white mb-1">GitHub</h3>
+                            <p class="text-gray-400 text-sm break-all">github.com/asknived</p>
+                        </div>
+                        <div class="w-10 h-10 min-w-[40px] rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-dark transition-all shrink-0">
+                            ↗
+                        </div>
+                    </a>
+                    
+                    <a href="https://x.com/KRISHNANIVEDAS" aria-label="Visit Krishna Nived on X Twitter" target="_blank" rel="noopener noreferrer" class="glass-panel p-6 sm:p-8 rounded-2xl flex items-center justify-between group hover:border-white/40 transition-colors focus-visible:ring-2 focus-visible:ring-neon-yellow outline-none min-h-[80px]">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white mb-1">X (Twitter)</h3>
+                            <p class="text-gray-400 text-sm break-all">@KRISHNANIVEDAS</p>
+                        </div>
+                        <div class="w-10 h-10 min-w-[40px] rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-dark transition-all shrink-0">
+                            ↗
+                        </div>
+                    </a>
+                    
+                    <a href="https://devicefocus.com" aria-label="Visit DeviceFocus Website" target="_blank" rel="noopener noreferrer" class="glass-panel p-6 sm:p-8 rounded-2xl flex items-center justify-between group hover:border-white/40 transition-colors focus-visible:ring-2 focus-visible:ring-neon-yellow outline-none min-h-[80px]">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white mb-1">DeviceFocus</h3>
+                            <p class="text-gray-400 text-sm break-all">devicefocus.com</p>
+                        </div>
+                        <div class="w-10 h-10 min-w-[40px] rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-dark transition-all shrink-0">
+                            ↗
+                        </div>
+                    </a>
+                    
+                    <a href="mailto:your_email@example.com" aria-label="Send an email to Krishna Nived" class="glass-panel p-6 sm:p-8 rounded-2xl flex items-center justify-between group hover:border-white/40 transition-colors focus-visible:ring-2 focus-visible:ring-neon-yellow outline-none min-h-[80px]">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white mb-1">Email</h3>
+                            <p class="text-gray-400 text-sm">Send a message</p>
+                        </div>
+                        <div class="w-10 h-10 min-w-[40px] rounded-full border border-gray-600 flex items-center justify-center group-hover:bg-white group-hover:text-dark transition-all shrink-0">
+                            ↗
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="relative py-32 overflow-hidden flex flex-col items-center justify-center text-center border-t border-white/5">
+            <!-- Spotlight Beam Effect -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-[400px] bg-gradient-to-b from-white/10 to-transparent blur-3xl pointer-events-none transform -skew-x-[15deg]"></div>
+            
+            <div class="relative z-10 px-6 reveal">
+                <h2 class="font-display text-5xl md:text-7xl font-bold tracking-tighter mb-10 leading-[1.1]">
+                    Let's Build Something<br>
+                    <span class="text-neon-yellow">Amazing.</span>
+                </h2>
+                
+                <a href="#contact" class="inline-flex items-center justify-center px-10 py-5 text-xl font-bold bg-white text-dark rounded-full hover:bg-neon-yellow transition-all duration-300 hover:shadow-[0_0_40px_rgba(214,255,0,0.6)] transform hover:scale-105">
+                    Contact Me
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="relative pt-20 pb-10 border-t border-white/5 bg-dark-lighter overflow-hidden">
+            <!-- Subtle glow in footer -->
+            <div class="absolute bottom-[-20%] left-[-10%] w-[40vw] h-[40vw] bg-neon-blue/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                    <div class="md:col-span-2">
+                        <a href="#" class="font-display font-bold text-3xl tracking-tighter text-white block mb-4">
+                            Nived<span class="text-neon-yellow">.</span>
+                        </a>
+                        <p class="text-gray-400 text-sm max-w-sm mb-6 leading-relaxed">
+                            SSLC student and passionate technology enthusiast building digital products and exploring the future of the web.
+                        </p>
+                        <div class="flex space-x-4">
+                            <!-- Social icons as simple SVG links -->
+                            <a href="https://github.com/asknived" aria-label="Krishna Nived GitHub" target="_blank" rel="noopener noreferrer" class="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-neon-yellow hover:text-dark transition-all group focus-visible:ring-2 focus-visible:ring-neon-yellow outline-none">
+                                <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+                            </a>
+                            <a href="https://x.com/KRISHNANIVEDAS" aria-label="Krishna Nived X Twitter page" target="_blank" rel="noopener noreferrer" class="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-neon-yellow hover:text-dark transition-all group focus-visible:ring-2 focus-visible:ring-neon-yellow outline-none">
+                                <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-xs">Navigation</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#about" class="text-sm text-gray-400 hover:text-neon-yellow transition-colors inline-block min-h-[24px] focus-visible:outline-neon-yellow">About Me</a></li>
+                            <li><a href="#skills" class="text-sm text-gray-400 hover:text-neon-yellow transition-colors inline-block min-h-[24px] focus-visible:outline-neon-yellow">Skills</a></li>
+                            <li><a href="#projects" class="text-sm text-gray-400 hover:text-neon-yellow transition-colors inline-block min-h-[24px] focus-visible:outline-neon-yellow">Projects</a></li>
+                            <li><a href="#contact" class="text-sm text-gray-400 hover:text-neon-yellow transition-colors inline-block min-h-[24px] focus-visible:outline-neon-yellow">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-xs">Ventures</h4>
+                        <ul class="space-y-4">
+                            <li><a href="https://devicefocus.com" target="_blank" class="text-sm text-gray-400 hover:text-neon-blue transition-colors inline-block min-h-[24px] focus-visible:outline-neon-blue">DeviceFocus Blog</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-neon-blue transition-colors inline-block min-h-[24px] focus-visible:outline-neon-blue">AI Experiments</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-neon-blue transition-colors inline-block min-h-[24px] focus-visible:outline-neon-blue">Tech Reviews</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-500 text-sm">
+                        &copy; <span id="year"></span> Krishna Nived. Built with curiosity.
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-neon-yellow animate-pulse"></span>
+                        <span class="text-xs text-gray-500 font-medium tracking-widest uppercase">Available for new opportunities</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
